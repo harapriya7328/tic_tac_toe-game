@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic Tac Toe AI</title>
+
+    {% load static %}
+
+    <script src="{% static 'game/script.js' %}" defer></script>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #000;
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* RGB Animated Background */
+
+      body::before {
+        content: "";
+        position: absolute;
+        width: 250%;
+        height: 250%;
+        background: conic-gradient(
+          red,
+          orange,
+          yellow,
+          lime,
+          cyan,
+          blue,
+          violet,
+          red
+        );
+        animation: rotateBG 8s linear infinite;
+        z-index: -2;
+      }
+
+      body::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.82);
+        z-index: -1;
+      }
+
+      @keyframes rotateBG {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Main Container */
+
+      .container {
+        width: 340px;
+        padding: 25px;
+        border-radius: 25px;
+        text-align: center;
+        background: #111;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
+      }
+
+      /* RGB Border */
+
+      .container::before {
+        content: "";
+        position: absolute;
+        inset: -3px;
+        background: linear-gradient(
+          90deg,
+          red,
+          orange,
+          yellow,
+          lime,
+          cyan,
+          blue,
+          violet,
+          red
+        );
+
+        background-size: 400%;
+        animation: rgbBorder 4s linear infinite;
+        z-index: -1;
+        filter: blur(8px);
+      }
+
+      @keyframes rgbBorder {
+        0% {
+          background-position: 0%;
+        }
+
+        100% {
+          background-position: 400%;
+        }
+      }
+
+      /* RGB Heading */
+
+      .rgb-text {
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 22px;
+
+        background: linear-gradient(
+          90deg,
+          red,
+          orange,
+          yellow,
+          lime,
+          cyan,
+          blue,
+          violet,
+          red
+        );
+
+        background-size: 300%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+        animation: rgbText 4s linear infinite;
+      }
+
+      @keyframes rgbText {
+        0% {
+          background-position: 0%;
+        }
+
+        100% {
+          background-position: 300%;
+        }
+      }
+
+      /* Board */
+
+      .board {
+        width: 270px;
+        display: grid;
+        grid-template-columns: repeat(3, 80px);
+        gap: 12px;
+        margin: auto;
+      }
+
+      /* Cells */
+
+      .cell {
+        width: 80px;
+        height: 80px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: white;
+        cursor: pointer;
+        border-radius: 18px;
+        background: #1a1a1a;
+        position: relative;
+        overflow: hidden;
+        transition: 0.3s;
+      }
+
+      .cell::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+
+        background: linear-gradient(
+          45deg,
+          red,
+          orange,
+          yellow,
+          lime,
+          cyan,
+          blue,
+          violet,
+          red
+        );
+
+        background-size: 300%;
+        animation: rgbBox 3s linear infinite;
+        z-index: -1;
+        filter: blur(6px);
+      }
+
+      @keyframes rgbBox {
+        0% {
+          background-position: 0%;
+        }
+
+        100% {
+          background-position: 300%;
+        }
+      }
+
+      .cell:hover {
+        transform: scale(1.08);
+
+        box-shadow:
+          0 0 15px cyan,
+          0 0 25px magenta;
+      }
+
+      /* Restart Button */
+
+      button {
+        margin-top: 25px;
+        padding: 10px 28px;
+        border: none;
+        border-radius: 30px;
+        color: white;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+
+        background: linear-gradient(
+          90deg,
+          red,
+          orange,
+          yellow,
+          lime,
+          cyan,
+          blue,
+          violet
+        );
+
+        background-size: 300%;
+        animation: rgbButton 4s linear infinite;
+        transition: 0.3s;
+      }
+
+      @keyframes rgbButton {
+        0% {
+          background-position: 0%;
+        }
+
+        100% {
+          background-position: 300%;
+        }
+      }
+
+      button:hover {
+        transform: scale(1.08);
+
+        box-shadow:
+          0 0 20px cyan,
+          0 0 30px magenta;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1 class="rgb-text">🎮 Harapriya AI Game</h1>
+
+      <div class="board" id="board"></div>
+
+      <button onclick="restartGame()">🔄 Restart</button>
+    </div>
+  </body>
+</html>
